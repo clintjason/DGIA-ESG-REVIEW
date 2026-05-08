@@ -161,6 +161,13 @@ const resources = {
                   cta_directory: "Consulter le Registre",
                   slides: [
                     {
+                      badge: "Durabilité Africain",
+                      title: "L'Afrique construit son avenir durable.",
+                      highlight: "Nous le couvrons.",
+                      subtitle:
+                        "Toute l'actualité RSE, ESG et développement durable en Afrique — analyses, données et tendances pour les décideurs, investisseurs et acteurs du changement.",
+                    },
+                    {
                       badge: "Standard d'Excellence Africain",
                       title: "L'Excellence Africaine,",
                       highlight: "Certifiée.",
@@ -351,9 +358,9 @@ const resources = {
                 },
             },
             footer: {
-                tagline_short: "Infrastructure d'excellence",
+                tagline_short: "REVIEW",
                 tagline_body:
-                    "La référence panafricaine pour la certification et l'accompagnement des structures à fort impact.",
+                    "La référence panafricaine en matière d'actualité RSE, ESG, durabilité et accompagnement des structures à fort impact.",
                 column_platform: "Plateforme",
                 column_media: "Médias",
                 column_newsletter: "Newsletter",
@@ -372,12 +379,12 @@ const resources = {
             auth: {
                 login: {
                     brand_tagline:
-                        "Plateforme panafricaine de certification et de promotion de l'excellence coopérative et entrepreneuriale.",
+                        "Plateforme panafricaine de référence en matière d'actualité RSE, ESG, durabilité et accompagnement des structures à fort impact.",
                     back: "Retour",
                     title: "Connexion",
-                    subtitle: "Espace de certification central",
+                    subtitle: "Espace de Compte central",
                     identifier_label: "E-mail ou nom d'utilisateur",
-                    identifier_placeholder: "VOTRE_ID@RESEAU",
+                    identifier_placeholder: "email@company.com",
                     password_label: "Code d'accès sécurisé",
                     submit: "Initialiser la session",
                     create_account: "Créer un nouveau compte",

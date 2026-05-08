@@ -75,8 +75,8 @@ export function Logo({ variant = "main", className, iconOnly = false }: LogoProp
             <span className="text-[#27B35A]">DGIA</span>
             <span className="text-[#3DB6F2]">ESG</span>
           </div>
-          <span className="text-[7px] font-black text-muted-foreground/80 uppercase tracking-[0.2em] mt-1">
-            Africa Certified
+          <span className="text-[9px] font-black text-muted-foreground/80 uppercase tracking-[0.2em] mt-1">
+            REVIEW
           </span>
         </div>
       )}

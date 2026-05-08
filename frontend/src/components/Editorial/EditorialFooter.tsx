@@ -30,8 +30,8 @@ const EditorialFooter = () => {
                                 <span className="text-xl md:text-2xl font-black italic block text-white uppercase tracking-tight">
                                     DGIA ESG
                                 </span>
-                                <span className="text-[10px] font-bold text-brand-gold uppercase tracking-[0.3em]">
-                                    Infrastructure d'excellence
+                                <span className="text-xl md:text-2xl font-bold text-brand-gold uppercase tracking-[0.3em]">
+                                    REVIEW
                                 </span>
                             </div>
                         </div>

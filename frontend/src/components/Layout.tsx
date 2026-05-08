@@ -618,7 +618,7 @@ const Layout = () => {
           </div>
 
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-slate-500 text-xs font-medium">
-            <p>© {new Date().getFullYear()} DGIA ESG — Solution Professionnelle Certifiée.</p>
+            <p>© {new Date().getFullYear()} DGIA ESG — REVIEW.</p>
             <div className="flex items-center gap-6">
               <span className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
