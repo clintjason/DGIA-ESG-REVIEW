@@ -10,6 +10,7 @@ import AdminLayout from "./layouts/AdminLayout";
 
 // Public pages with lazy loading
 const Home = lazy(() => import("./pages/Home"));
+const HomeClassic = lazy(() => import("./pages/HomeClassic"));
 const LabelsPage = lazy(() => import("./pages/LabelsPage"));
 const LabelDetailPage = lazy(() => import("./pages/LabelDetailPage"));
 const DirectoryPage = lazy(() => import("./pages/DirectoryPage"));
@@ -54,6 +55,8 @@ const ThemePillarPage = lazy(() => import("./pages/ThemePillarPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const TeamPage = lazy(() => import("./pages/TeamPage"));
 const ContributePage = lazy(() => import("./pages/ContributePage"));
+const ContributionsPage = lazy(() => import("./pages/ContributionsPage"));
+const ContributionDetailPage = lazy(() => import("./pages/ContributionDetailPage"));
 
 // Secondary pages (legal & partnerships)
 const PartenariatsPage = lazy(() => import("./pages/PartenariatsPage"));
@@ -94,6 +97,7 @@ function App() {
         <Routes>
           <Route path="/" element={<SiteLayout />}>
             <Route index element={<Home />} />
+            <Route path="accueil-portail" element={<HomeClassic />} />
             <Route path="labels" element={<LabelsPage />} />
             <Route path="labels/:id" element={<LabelDetailPage />} />
             <Route path="directory" element={<DirectoryPage />} />
@@ -125,6 +129,8 @@ function App() {
             <Route path="a-propos" element={<AboutPage />} />
             <Route path="equipe" element={<TeamPage />} />
             <Route path="contribuer" element={<ContributePage />} />
+            <Route path="contributions" element={<ContributionsPage />} />
+            <Route path="contributions/:slug" element={<ContributionDetailPage />} />
             <Route path="pricing" element={<PricingPage />} />
 
             {/* Secondary pages */}
