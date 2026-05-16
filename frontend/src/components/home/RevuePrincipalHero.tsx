@@ -136,7 +136,7 @@ export function RevuePrincipalHero({
             <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-xl">
               {t(
                 "home.revue_hero.description",
-                "Chaque mois, 50 pages d'analyses exclusives, de portraits de leaders, de données et de tendances sur la durabilité en Afrique. Le magazine de référence pour les professionnels engagés.",
+                "Chaque mois, 50 pages d'analyses exclusives, de portraits de leaders, de données et de tendances sur la durabilité en Afrique. La revue de référence pour les parties prenantes engagées dans la RSE, ESG et l'économie durable en Afrique.",
               )}
             </p>
 

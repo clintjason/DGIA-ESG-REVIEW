@@ -572,7 +572,7 @@ const Layout = () => {
                 <div className="w-10 h-10 bg-brand-accent rounded-lg flex items-center justify-center">
                   <ShieldCheck className="text-white w-6 h-6" />
                 </div>
-                <span className="text-2xl font-bold tracking-tight">DGIA ESG</span>
+                <span className="text-2xl font-bold tracking-tight">DGIA ESG REVIEW</span>
               </Link>
               <p className="text-slate-400 text-sm leading-relaxed max-w-xs">
                 La plateforme de référence pour la certification et l'annuaire des coopératives engagées vers l'excellence.

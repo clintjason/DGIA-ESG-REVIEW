@@ -158,7 +158,7 @@ const CompaniesAdmin = () => {
                             Gestion des Entités
                         </h1>
                         <p className="text-slate-400 font-medium max-w-xl">
-                            Supervision et validation des organisations certifiées au sein du réseau COOP_LOGIC.
+                            Supervision et validation des organisations certifiées au sein du réseau DGIA ESG REVIEW.
                         </p>
                     </div>
                     <div className="flex items-center gap-4">

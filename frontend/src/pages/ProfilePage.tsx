@@ -31,7 +31,7 @@ interface ThemeOption {
 const themes: ThemeOption[] = [
     {
         id: "default",
-        name: "Coop Red (Default)",
+        name: "DGIA ESG REVIEW Red (Default)",
         primary: "#E30613",
         secondary: "#000000",
         accent: "#E30613",

@@ -120,7 +120,7 @@ export default function RevuePortal() {
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[hsl(var(--brand-gold)/0.4)] bg-[hsl(var(--brand-gold)/0.08)] backdrop-blur-sm">
               <Sparkles className="w-3.5 h-3.5 text-[hsl(var(--brand-gold))]" />
               <span className="text-[10px] font-black uppercase tracking-[0.22em] text-[hsl(var(--brand-gold))]">
-                Produit phare COOP-LABEL
+                DGIA ESG REVIEW
               </span>
             </div>
 
