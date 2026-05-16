@@ -174,7 +174,7 @@ function LabelsPage() {
             <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4">
               {t("labels.page.hero_title")}
             </h1>
-            <p className="text-lg text-brand-gold/90 max-w-xl">
+            <p className="text-lg text-white/80 max-w-xl">
               {t("labels.page.hero_subtitle")}
             </p>
           </motion.div>

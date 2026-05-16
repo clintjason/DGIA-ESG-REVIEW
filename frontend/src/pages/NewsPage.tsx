@@ -160,24 +160,26 @@ function NewsPage() {
   }, [page, format, theme]);
 
   const CATEGORIES = [
-    { value: "all", label: t("news.filters.all_categories", "Catégories") },
-    { value: "analyse", label: t("news.categories.analyse", "Analyse") },
-    { value: "rapport", label: t("news.categories.rapport", "Rapport") },
-    { value: "actualite", label: t("news.categories.actualite", "Actualité") },
+    { value: "all", label: "Catégories" },
+    { value: "analyse", label: "Analyses" },
+    { value: "rapport", label: "Rapports" },
+    { value: "actualite", label: "Actualités" },
+    { value: "communique", label: "Communiqués" },
   ];
 
   const SECTORS = [
-    { value: "all", label: t("news.filters.all_sectors", "Secteurs") },
-    { value: "finance", label: t("sectors.finance", "Finance") },
-    { value: "tech", label: t("sectors.tech", "Technologie") },
-    { value: "governance", label: t("sectors.governance", "Gouvernance") },
-    { value: "energy", label: t("sectors.energy", "Énergie") },
+    { value: "all", label: "Tous les secteurs" },
+    { value: "finance", label: "ESG & Finance" },
+    { value: "tech", label: "Tech & Durable" },
+    { value: "energy", label: "Énergie & Bio" },
+    { value: "governance", label: "RSE & Gouvernance" },
+    { value: "leadership", label: "Leadership & Impact" },
   ];
 
   const SORT_OPTIONS = [
-    { value: "newest", label: t("news.sort.newest", "Plus récents") },
-    { value: "popular", label: t("news.sort.popular", "Plus populaires") },
-    { value: "title", label: t("news.sort.title", "Titre") },
+    { value: "newest", label: "Plus récents" },
+    { value: "popular", label: "Plus populaires" },
+    { value: "title", label: "Titre" },
   ];
 
   // Fetch data
@@ -187,13 +189,30 @@ function NewsPage() {
   const filtered = useMemo(() => {
     let list = [...news];
     
-    // REDESIGN filters
-    if (format !== "all") list = list.filter((n: any) => n.format === format);
-    if (theme !== "all") list = list.filter((n: any) => n.category === theme);
+    // 1. Format Filter (Rubriques)
+    if (format !== "all") {
+      list = list.filter((n: any) => n.format === format);
+    }
 
-    if (sector !== "all") list = list.filter((n: any) => n.sector === sector);
+    // 2. Theme Filter (Sub-categories/Tags from top bar)
+    if (theme !== "all") {
+      list = list.filter((n: any) => {
+        const catSlug = typeof n.category === 'object' ? n.category?.slug : n.category;
+        return catSlug === theme;
+      });
+    }
+
+    // 3. Sector Filter
+    if (sector !== "all") {
+      list = list.filter((n: any) => n.sector === sector);
+    }
+
+    // 4. Category Filter (Type of content from dropdown)
     if (category !== "all") {
-        list = list.filter((n: any) => (n.category || "actualite") === category);
+      list = list.filter((n: any) => {
+        const catSlug = typeof n.category === 'object' ? n.category?.slug : n.category;
+        return (catSlug || "actualite") === category;
+      });
     }
     
     if (search.trim()) {
@@ -215,22 +234,24 @@ function NewsPage() {
       );
 
     list.sort((a: any, b: any) => {
-      let cmp = 0;
       if (sortBy === "newest") {
-        cmp =
-          new Date(a.publishedAt || a.createdAt).getTime() -
-          new Date(b.publishedAt || b.createdAt).getTime();
-      } else if (sortBy === "popular") {
-        cmp = (a.views || 0) - (b.views || 0);
-      } else if (sortBy === "title") {
-        cmp = getLocalized(a.title, lang).localeCompare(
+        return (
+          new Date(b.publishedAt || b.createdAt).getTime() -
+          new Date(a.publishedAt || a.createdAt).getTime()
+        );
+      }
+      if (sortBy === "popular") {
+        return (b.views || 0) - (a.views || 0);
+      }
+      if (sortBy === "title") {
+        return getLocalized(a.title, lang).localeCompare(
           getLocalized(b.title, lang)
         );
       }
-      return sortDir === "asc" ? cmp : -cmp;
+      return 0;
     });
     return list;
-  }, [news, format, theme, sector, category, search, dateFrom, dateTo, sortBy, sortDir, lang]);
+  }, [news, format, theme, sector, category, search, dateFrom, dateTo, sortBy, lang]);
 
   const featured = useMemo(() => {
     return [...filtered]
@@ -412,302 +433,114 @@ function NewsPage() {
         </div>
       </div>
 
-      {/* Filter Bar (existing — preserved) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 relative z-20">
-        <motion.div
-           initial={{ opacity: 0, y: 20 }}
-           animate={{ opacity: 1, y: 0 }}
-           transition={{ delay: 0.1, duration: 0.5 }}
-           className="relative rounded-[28px] overflow-hidden"
-        >
-          <div
-            aria-hidden
-            className="absolute -inset-px rounded-[28px] opacity-70 blur-[3px] pointer-events-none"
-            style={{
-              background:
-                "conic-gradient(from 180deg at 50% 50%, hsl(var(--brand-gold) / 0.25), hsl(var(--primary) / 0.25), hsl(var(--brand-gold-dark) / 0.3), hsl(var(--brand-gold) / 0.25))",
-            }}
-          />
-
-          <div className="relative rounded-[26px] bg-[hsl(var(--primary)/0.02)] backdrop-blur-3xl border border-primary/10 shadow-[0_30px_80px_-30px_rgba(13,77,51,0.3),0_10px_30px_-15px_rgba(0,0,0,0.1)]">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 animate-gradient-pan"
-              style={{
-                background:
-                  "radial-gradient(ellipse at 15% 0%, hsl(var(--primary) / 0.12), transparent 55%), radial-gradient(ellipse at 85% 100%, hsl(var(--brand-gold-dark) / 0.18), transparent 60%), radial-gradient(ellipse at 50% 50%, hsl(var(--brand-gold) / 0.08), transparent 70%)",
-              }}
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 h-px animate-hairline"
-              style={{
-                background:
-                  "linear-gradient(90deg, transparent 0%, hsl(var(--brand-gold) / 0.2) 25%, hsl(var(--brand-gold) / 0.9) 50%, hsl(var(--brand-gold) / 0.2) 75%, transparent 100%)",
-              }}
-            />
-
-            {/* Petits écrans : 2 lignes (recherche puis filtres). lg+ : une ligne — recherche plafonnée, filtres nowrap + défilement horizontal si besoin. */}
-            <div className="relative flex flex-col gap-3 p-3 sm:p-4 lg:flex-row lg:items-center lg:gap-4">
-              {/* Search — big & prominent */}
-              <div className="relative w-full min-w-0 max-w-full shrink-0 group lg:w-[min(100%,26rem)] xl:w-[min(100%,30rem)]">
-                <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-                  <Search className="w-4 h-4 text-muted-foreground group-focus-within:text-[hsl(var(--brand-gold-dark))] transition-colors" />
-                </div>
-                <input
-                  value={search}
-                  onChange={(e) => {
-                    setSearch(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder="Rechercher un article, un label, un rapport…"
-                  className="w-full h-12 pl-11 pr-10 rounded-2xl text-sm bg-white/80 border border-primary/10 shadow-inner placeholder:text-muted-foreground/60 focus:outline-none focus:bg-white focus:border-brand-emerald/40 focus:ring-4 focus:ring-brand-emerald/5 transition-all"
-                />
-                {search && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSearch("");
-                      setPage(1);
-                    }}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-muted hover:bg-muted/80 flex items-center justify-center text-muted-foreground transition-colors"
-                    aria-label="Effacer la recherche"
-                  >
-                    <X className="w-3 h-3" />
-                  </button>
-                )}
+      <div ref={contentRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 relative z-30">
+        {/* PREMIUM FILTER BAR */}
+        <div className="relative rounded-[2rem] p-1 shadow-2xl backdrop-blur-3xl bg-white/10 border border-white/20">
+          <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-white/20 to-white/5 pointer-events-none" />
+          
+          <div className="relative bg-white/40 rounded-[1.9rem] border border-white/40 p-2 sm:p-2.5 flex flex-wrap lg:flex-nowrap items-center gap-3 shadow-inner overflow-hidden">
+            
+            {/* Search Input - Compacted */}
+            <div className="relative flex-1 min-w-[200px] lg:max-w-[24%] group">
+              <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+                <Search className="w-4 h-4 text-brand-gold group-focus-within:scale-110 transition-transform" />
               </div>
-              {/* Filtres : une rangée (scroll horizontal si besoin). Jamais plus de 2 lignes avec la recherche au-dessus sur <lg. */}
-              <div className="scrollbar-hide -mx-0.5 flex min-w-0 flex-1 flex-nowrap items-center justify-start gap-2 overflow-x-auto px-0.5 py-0.5 sm:gap-2.5 lg:mx-0 lg:justify-end lg:px-0">
-                {/* Category */}
-                <Select
-                  value={category}
-                  onValueChange={(v: string) => {
-                    setCategory(v);
-                    setPage(1);
-                  }}
-                >
-                  <SelectTrigger
-                    className={cn(
-                      "h-11 min-w-[118px] sm:min-w-[140px] w-full sm:w-auto rounded-full border bg-white/80 px-4 text-xs font-semibold gap-2 shadow-sm hover:bg-white hover:shadow-md transition-all hover:border-brand-emerald/30",
-                      category !== "all"
-                        ? "border-[hsl(var(--brand-gold)/0.5)] bg-[hsl(var(--brand-gold)/0.08)] text-foreground"
-                        : "border-primary/10",
-                    )}
-                  >
-                    <Layers className={cn("h-3.5 w-3.5 shrink-0", category !== "all" ? "text-[hsl(var(--brand-gold-dark))]" : "text-muted-foreground")} />
-                    <SelectValue placeholder={t("news.filter.category")} />
+              <input
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setPage(1);
+                }}
+                placeholder="Rechercher..."
+                className="w-full h-11 pl-11 pr-10 rounded-xl text-xs bg-white border border-white/50 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-gold/20 focus:border-brand-gold/40 transition-all placeholder:text-muted-foreground/60"
+              />
+            </div>
+
+            {/* Sort Dropdown */}
+            <div className="flex items-center gap-1.5 shrink-0">
+               <Select value={sortBy} onValueChange={(v) => { setSortBy(v); setPage(1); }}>
+                  <SelectTrigger className="h-11 w-32 rounded-xl bg-white border-white/50 shadow-sm text-[10px] font-bold px-3">
+                    <SelectValue placeholder="Tri" />
                   </SelectTrigger>
-                  <SelectContent className="bg-popover z-50 rounded-xl">
-                    {CATEGORIES.map((c) => (
-                      <SelectItem key={c.value} value={c.value}>
-                        {c.label}
+                  <SelectContent className="rounded-2xl border-white/40 shadow-xl">
+                    {SORT_OPTIONS.map((o) => (
+                      <SelectItem key={o.value} value={o.value}>
+                        {o.label}
                       </SelectItem>
                     ))}
                   </SelectContent>
-                </Select>
+               </Select>
+            </div>
 
-                <Select
-                  value={sector}
-                  onValueChange={(v: string) => {
-                    setSector(v);
-                    setPage(1);
-                  }}
-                >
-                  <SelectTrigger
-                    className={cn(
-                      "h-11 min-w-[118px] sm:min-w-[130px] w-full sm:w-auto rounded-full border bg-white/80 px-4 text-xs font-semibold gap-2 shadow-sm hover:bg-white hover:shadow-md transition-all hover:border-brand-emerald/30",
-                      sector !== "all"
-                        ? "border-[hsl(var(--brand-gold)/0.5)] bg-[hsl(var(--brand-gold)/0.08)] text-foreground"
-                        : "border-primary/10",
-                    )}
-                  >
-                    <Briefcase className={cn("h-3.5 w-3.5 shrink-0", sector !== "all" ? "text-[hsl(var(--brand-gold-dark))]" : "text-muted-foreground")} />
-                    <SelectValue placeholder={t("news.filter.sector")} />
+            <div className="w-px h-6 bg-white/30 hidden lg:block mx-0.5 shrink-0" />
+
+            {/* Sector & Category Dropdowns - Compacted */}
+            <div className="flex items-center gap-2 shrink-0">
+               <Select value={sector} onValueChange={(v) => { setSector(v); setPage(1); }}>
+                  <SelectTrigger className="h-11 w-36 rounded-xl bg-white border-white/50 shadow-sm text-[10px] font-bold px-3">
+                    <SelectValue placeholder="Secteurs" />
                   </SelectTrigger>
-                  <SelectContent className="bg-popover z-50 rounded-xl">
+                  <SelectContent className="rounded-2xl border-white/40 shadow-xl">
                     {SECTORS.map((s) => (
                       <SelectItem key={s.value} value={s.value}>
                         {s.label}
                       </SelectItem>
                     ))}
                   </SelectContent>
-                </Select>
+               </Select>
 
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <button
-                      className={cn(
-                        "h-11 rounded-full border px-4 text-xs font-semibold flex items-center gap-2 shadow-sm hover:bg-[hsl(var(--brand-emerald)/0.1)] hover:shadow-md transition-all w-full sm:w-auto",
-                        dateFrom || dateTo
-                          ? "border-[hsl(var(--brand-gold)/0.5)] bg-[hsl(var(--brand-gold)/0.08)] text-foreground"
-                          : "border-primary/10 bg-[hsl(var(--brand-emerald)/0.05)]",
-                      )}
-                    >
-                      <Calendar className={cn("h-3.5 w-3.5 shrink-0", dateFrom || dateTo ? "text-[hsl(var(--brand-gold-dark))]" : "text-muted-foreground")} />
-                      <span className="min-w-0 flex-1 truncate text-left">
-                        {dateFrom || dateTo
-                          ? `${dateFrom || "…"} → ${dateTo || "…"}`
-                          : t("news.filter.period", "Période")}
-                      </span>
-                    </button>
-                  </PopoverTrigger>
-                  <PopoverContent
-                    className="w-72 bg-popover z-50 rounded-2xl border-white/60 shadow-xl"
-                    align="start"
-                  >
-                    <div className="space-y-3">
-                      <div>
-                        <label className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">
-                          {t("common.from", "Du")}
-                        </label>
-                        <Input
-                          type="date"
-                          value={dateFrom}
-                          onChange={(e) => {
-                            setDateFrom(e.target.value);
-                            setPage(1);
-                          }}
-                          className="mt-1 rounded-xl"
-                        />
-                      </div>
-                      <div>
-                        <label className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">
-                          {t("common.to", "Au")}
-                        </label>
-                        <Input
-                          type="date"
-                          value={dateTo}
-                          onChange={(e) => {
-                            setDateTo(e.target.value);
-                            setPage(1);
-                          }}
-                          className="mt-1 rounded-xl"
-                        />
-                      </div>
-                    </div>
-                  </PopoverContent>
-                </Popover>
-                {/* Sort — segmented pill (sort field + direction toggle) */}
-                <div className="flex items-center h-11 rounded-full border border-primary/10 bg-white/80 shadow-sm overflow-hidden hover:shadow-md hover:border-brand-emerald/30 transition-all w-full sm:w-auto">
-                  <Select value={sortBy} onValueChange={setSortBy}>
-                    <SelectTrigger className="h-11 min-h-11 min-w-[7rem] flex-1 rounded-l-full rounded-r-none border-0 bg-transparent px-2.5 py-0 pr-7 text-left text-xs font-semibold shadow-none focus:ring-0 focus:ring-offset-0 sm:min-w-[8rem] [&>span]:min-w-0 [&>span]:flex-1 [&>span]:truncate">
-                      <ArrowUpDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-                      <SelectValue placeholder={t("news.filter.sort")} />
-                    </SelectTrigger>
-                    <SelectContent className="bg-popover z-50 rounded-xl">
-                      {SORT_OPTIONS.map((o) => (
-                        <SelectItem key={o.value} value={o.value}>
-                          {o.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <div aria-hidden className="h-5 w-px bg-border" />
-                  <button
-                    onClick={() =>
-                      setSortDir((d) => (d === "asc" ? "desc" : "asc"))
-                    }
-                    aria-label={t("common.toggle_order")}
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-r-full text-muted-foreground transition-colors hover:bg-[hsl(var(--brand-gold)/0.1)] hover:text-[hsl(var(--brand-gold-dark))]"
-                  >
-                    {sortDir === "asc" ? (
-                      <ArrowUp className="w-4 h-4" />
-                    ) : (
-                      <ArrowDown className="w-4 h-4" />
-                    )}
-                  </button>
-                </div>
-              </div>
+               <Select value={category} onValueChange={(v) => { setCategory(v); setPage(1); }}>
+                  <SelectTrigger className="h-11 w-32 rounded-xl bg-white border-white/50 shadow-sm text-[10px] font-bold px-3">
+                    <SelectValue placeholder="Catégories" />
+                  </SelectTrigger>
+                  <SelectContent className="rounded-2xl border-white/40 shadow-xl">
+                    {CATEGORIES.map((c) => (
+                      <SelectItem key={c.value} value={c.value}>
+                        {c.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+               </Select>
             </div>
 
-            {/* Footer : results counter + active chips + reset */}
-            <div className="relative flex flex-wrap items-center gap-3 border-t border-border/50 bg-muted/15 px-4 py-2.5 sm:px-5 sm:py-3">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full border border-primary/20 bg-primary/10 px-2 text-xs font-black tabular-nums text-primary">
-                  {filtered.length}
-                </span>
-                <span className="text-[11px] font-black uppercase tracking-[0.16em] text-foreground/90">
-                  {t("pages.news.article", { count: filtered.length })}
-                </span>
-              </div>
+            <div className="w-px h-6 bg-white/30 hidden lg:block mx-1 shrink-0" />
 
-              {(search ||
-                category !== "all" ||
-                sector !== "all" ||
-                format !== "all" ||
-                theme !== "all" ||
-                dateFrom ||
-                dateTo) && (
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <Filter className="w-3 h-3 text-muted-foreground" />
-                  {format !== "all" && (
-                    <span className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-[hsl(var(--brand-gold)/0.12)] border border-[hsl(var(--brand-gold)/0.3)] text-[10px] font-bold text-foreground">
-                      {FORMATS.find((f) => f.value === format)?.label}
-                      <button
-                        onClick={() => setFormat("all")}
-                        className="hover:text-destructive"
-                      >
-                        <X className="w-2.5 h-2.5" />
-                      </button>
-                    </span>
+            {/* View Toggle - Compacted */}
+            <div className="flex items-center bg-white/60 p-1 rounded-xl border border-white/40 shrink-0">
+               <button 
+                  onClick={() => setViewMode("grid")}
+                  className={cn(
+                    "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-wider transition-all",
+                    viewMode === "grid" ? "bg-brand-gold text-brand-dark shadow-sm" : "text-muted-foreground hover:text-foreground"
                   )}
-                  {theme !== "all" && (
-                    <span className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-[hsl(var(--brand-gold)/0.12)] border border-[hsl(var(--brand-gold)/0.3)] text-[10px] font-bold text-foreground">
-                      {THEMES.find((t) => t.value === theme)?.label}
-                      <button
-                        onClick={() => setTheme("all")}
-                        className="hover:text-destructive"
-                      >
-                        <X className="w-2.5 h-2.5" />
-                      </button>
-                    </span>
+               >
+                 <Layers className="w-3.5 h-3.5" />
+                 Cartes
+               </button>
+               <button 
+                  onClick={() => setViewMode("list")}
+                  className={cn(
+                    "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-wider transition-all",
+                    viewMode === "list" ? "bg-brand-gold text-brand-dark shadow-sm" : "text-muted-foreground hover:text-foreground"
                   )}
-                  {search && (
-                    <span className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-[hsl(var(--brand-gold)/0.12)] border border-[hsl(var(--brand-gold)/0.3)] text-[10px] font-bold text-foreground">
-                      "{search.length > 16 ? search.slice(0, 16) + "…" : search}"
-                      <button
-                        onClick={() => setSearch("")}
-                        className="hover:text-destructive"
-                      >
-                        <X className="w-2.5 h-2.5" />
-                      </button>
-                    </span>
-                  )}
-                  {category !== "all" && (
-                    <span className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-[hsl(var(--brand-gold)/0.12)] border border-[hsl(var(--brand-gold)/0.3)] text-[10px] font-bold text-foreground">
-                      {CATEGORIES.find((c) => c.value === category)?.label}
-                      <button
-                        onClick={() => setCategory("all")}
-                        className="hover:text-destructive"
-                      >
-                        <X className="w-2.5 h-2.5" />
-                      </button>
-                    </span>
-                  )}
-                  {sector !== "all" && (
-                    <span className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-[hsl(var(--brand-gold)/0.12)] border border-[hsl(var(--brand-gold)/0.3)] text-[10px] font-bold text-foreground">
-                        {SECTORS.find((s) => s.value === sector)?.label}
-                        <button onClick={() => setSector("all")} className="hover:text-destructive">
-                            <X className="w-2.5 h-2.5" />
-                        </button>
-                    </span>
-                  )}
-                </div>
-              )}
-              
-              {(search || category !== "all" || sector !== "all" || format !== "all" || theme !== "all" || dateFrom || dateTo) && (
-                <button
-                    onClick={resetFilters}
-                    className="ml-auto inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white border border-border text-[10px] font-black uppercase tracking-[0.16em] text-primary hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all shadow-sm"
-                >
-                    <X className="w-3 h-3" />
-                    {t("common.reset", "Réinitialiser")}
-                </button>
-              )}
+               >
+                 <Filter className="w-3.5 h-3.5" />
+                 Liste
+               </button>
             </div>
+
+            <div className="w-px h-6 bg-white/30 hidden lg:block mx-1 shrink-0" />
+
+            {/* Reset Button - Integrated */}
+            <button 
+               onClick={resetFilters}
+               className="h-11 px-4 rounded-xl bg-white/60 border border-white/50 shadow-sm text-[9px] font-black uppercase tracking-widest text-[#FF9800] hover:bg-brand-gold hover:text-white transition-all flex items-center gap-2 shrink-0 group ml-auto"
+            >
+               <ArrowUp className="w-3 h-3 rotate-45 group-hover:rotate-0 transition-transform" />
+               Réinitialiser
+            </button>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Featured Carousel */}
@@ -719,34 +552,6 @@ function NewsPage() {
 
       {/* Articles Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {!isLoading && paginated.length > 0 && (
-          <div className="mb-6 flex items-center justify-end gap-2 flex-wrap">
-            <button
-              type="button"
-              onClick={() => setViewMode("grid")}
-              className={cn(
-                "h-9 px-3 rounded-lg text-[10px] font-black uppercase tracking-[0.16em] border transition-all flex-1 sm:flex-none",
-                viewMode === "grid"
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-card border-border text-muted-foreground hover:text-primary hover:border-primary/40"
-              )}
-            >
-              Grille
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("list")}
-              className={cn(
-                "h-9 px-3 rounded-lg text-[10px] font-black uppercase tracking-[0.16em] border transition-all flex-1 sm:flex-none",
-                viewMode === "list"
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-card border-border text-muted-foreground hover:text-primary hover:border-primary/40"
-              )}
-            >
-              Liste
-            </button>
-          </div>
-        )}
 
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

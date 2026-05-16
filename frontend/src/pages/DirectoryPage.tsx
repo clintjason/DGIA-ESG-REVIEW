@@ -104,7 +104,7 @@ function DirectoryPage() {
             <h1 className="text-3xl md:text-5xl font-extrabold text-primary-foreground tracking-tight mb-4">
               {t("registry.title") || "Registre Central des Sociétés"}
             </h1>
-            <p className="text-lg max-w-xl text-brand-gold font-medium">
+            <p className="text-lg max-w-xl text-primary-foreground/80 font-medium">
               {t("registry.subtitle") || "Explorez l'annuaire complet des entreprises certifiées à travers l'Afrique."}
             </p>
           </motion.div>

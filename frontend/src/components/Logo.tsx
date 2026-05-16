@@ -44,7 +44,7 @@ export function Logo({ variant = "main", className, iconOnly = false }: LogoProp
 
   if (variant === "footer") {
     return (
-      <div className={cn("flex flex-col items-center text-center gap-1.5", className)}>
+      <div className={cn("flex flex-col items-center text-center -space-y-1.5", className)}>
         <div className="w-12 h-12 flex items-center justify-center transform group-hover:scale-105 transition-transform">
           <FlowerIcon />
         </div>
@@ -52,9 +52,9 @@ export function Logo({ variant = "main", className, iconOnly = false }: LogoProp
           <div className="flex flex-col items-center">
             <div className="flex items-center font-black text-lg tracking-tighter leading-none">
               <span className="text-white">DGIA</span>
-              <span className="text-[#3DB6F2] ml-0.5">ESG</span>
+              <span className="text-[#3DB6F2] ml-2">ESG</span>
             </div>
-            <span className="text-[8px] font-black text-brand-gold uppercase tracking-[0.3em] mt-1">
+            <span className="text-[8px] font-black text-[#FF9800] uppercase tracking-[0.3em] mt-1">
               REVIEW
             </span>
           </div>
@@ -72,9 +72,9 @@ export function Logo({ variant = "main", className, iconOnly = false }: LogoProp
         <div className="flex flex-col items-center">
           <div className="flex items-center font-black text-sm md:text-base tracking-tight leading-none">
             <span className="text-[#27B35A]">DGIA</span>
-            <span className="text-[#3DB6F2]">ESG</span>
+            <span className="text-[#3DB6F2] ml-1.5">ESG</span>
           </div>
-          <span className="text-[9px] font-black text-muted-foreground/80 uppercase tracking-[0.2em] mt-1">
+          <span className="text-[9px] font-black text-[#FF9800] uppercase tracking-[0.2em] mt-0">
             REVIEW
           </span>
         </div>
