@@ -16,6 +16,7 @@ import {
   LogOut,
   LayoutDashboard,
   Settings,
+  Globe,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/AuthContext";
@@ -44,7 +45,7 @@ export const SiteHeader = ({
   onMenuClick: () => void;
   scrolled: boolean;
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user, isAuthenticated, logout } = useAuth();
   const [profileOpen, setProfileOpen] = useState(false);
 
@@ -99,6 +100,21 @@ export const SiteHeader = ({
           <div className="flex items-center gap-1.5 xl:gap-2 shrink-0 ml-auto">
             <button className="p-2 text-foreground/70 hover:text-primary transition-colors shrink-0">
               <Search className="w-5 h-5" />
+            </button>
+
+            {/* Language Toggle */}
+            <button
+              onClick={() => {
+                const cur = i18n.resolvedLanguage || i18n.language || 'en';
+                i18n.changeLanguage(cur.startsWith('fr') ? 'en' : 'fr');
+              }}
+              className="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-muted border border-border hover:bg-muted/80 hover:border-primary/30 transition-all group shrink-0"
+              aria-label="Switch language"
+            >
+              <Globe className="w-4 h-4 text-primary" />
+              <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground group-hover:text-primary transition-colors">
+                {(i18n.resolvedLanguage || i18n.language || 'en').startsWith('fr') ? 'EN' : 'FR'}
+              </span>
             </button>
 
             {isAuthenticated ? (
