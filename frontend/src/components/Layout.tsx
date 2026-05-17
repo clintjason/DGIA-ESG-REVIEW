@@ -19,7 +19,8 @@ import {
   Calendar,
   Palette,
   Mic,
-  BookOpen
+  BookOpen,
+  Globe
 } from "lucide-react";
 import { searchEntities } from "../services/SearchService";
 import type { SearchResults } from "../services/SearchService";
@@ -203,7 +204,6 @@ const Layout = () => {
   return (
     <div className="min-h-screen flex flex-col bg-surface-base">
       <NewsTicker />
-      <NewsletterPopup />
       {/* Professional Header */}
       <header
         className={cn(
@@ -261,7 +261,25 @@ const Layout = () => {
                 </Link>
               )}
 
-              <UserMenu />
+              <div className="flex items-center gap-2 sm:gap-4">
+                {/* Language Switcher */}
+                <button
+                  onClick={() => {
+                    const currentLang = i18n.resolvedLanguage || i18n.language || 'en';
+                    const next = currentLang.startsWith('fr') ? 'en' : 'fr';
+                    i18n.changeLanguage(next);
+                  }}
+                  className="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-100 hover:bg-slate-100 hover:border-brand-primary/30 transition-all group"
+                  aria-label="Switch language"
+                >
+                  <Globe className="w-4 h-4 text-brand-primary" />
+                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 group-hover:text-brand-primary transition-colors">
+                    {(i18n.resolvedLanguage || i18n.language || 'en').startsWith('fr') ? 'EN' : 'FR'}
+                  </span>
+                </button>
+
+                <UserMenu />
+              </div>
 
               {/* Mobile Menu Toggle */}
               <button
@@ -474,8 +492,22 @@ const Layout = () => {
                     </Link>
                   </div>
                 ))}
-                
-                <div className="pt-6 border-t border-slate-100 mt-6 pb-2">
+
+                {/* Mobile Language Switcher */}
+                <div className="pt-4 border-t border-slate-100 mt-4">
+                  <button
+                    onClick={() => {
+                      const next = i18n.language?.startsWith('fr') ? 'en' : 'fr';
+                      i18n.changeLanguage(next);
+                    }}
+                    className="flex items-center gap-4 p-3 w-full rounded-lg text-lg font-black text-brand-secondary hover:bg-slate-50 transition-colors"
+                  >
+                    <Globe className="w-5 h-5 text-brand-primary" />
+                    {i18n.language?.startsWith('fr') ? 'English' : 'Français'}
+                  </button>
+                </div>
+
+                <div className="pt-4 border-t border-slate-100 mt-2 pb-2">
                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-3">Espace Débats & Expertise</span>
                 </div>
                 
@@ -629,6 +661,7 @@ const Layout = () => {
           </div>
         </div>
       </footer>
+      <NewsletterPopup />
     </div>
   );
 }
